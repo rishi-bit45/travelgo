@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card glass-card p-4 mx-auto" style="max-width: 560px;">
+  <h4 class="fw-bold mb-1">Select Seats — {{ bus.name }}</h4>
+  <p class="text-muted small mb-3">{{ bus.route }} &bull; Departure: {{ bus.time }} &bull; ₹{{ bus.price }} per seat</p>
+  <form method="post">
+    <div class="row row-cols-5 g-2 my-3">
+      {% for seat in seats %}
+      <div class="col">
+        <input type="checkbox" class="btn-check" name="seats" id="seat-{{ seat }}" value="{{ seat }}" autocomplete="off">
+        <label class="btn btn-outline-primary rounded-3 w-100 fw-semibold" for="seat-{{ seat }}">{{ seat }}</label>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="d-flex gap-2 mt-4">
+      <button type="submit" class="btn btn-success rounded-pill px-4">Confirm Booking</button>
+      <a href="{{ url_for('index', category='bus') }}" class="btn btn-outline-secondary rounded-pill px-4">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

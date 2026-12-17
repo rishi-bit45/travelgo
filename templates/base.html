@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TravelGo — Unified Travel Booking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(rgba(10, 25, 47, 0.55), rgba(10, 25, 47, 0.72)),
+                  url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1920&q=80')
+                  no-repeat center center fixed;
+      background-size: cover;
+      color: #f8f9fa;
+    }
+
+    .navbar-glass {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-banner {
+      background: linear-gradient(120deg, rgba(14, 165, 233, 0.85), rgba(30, 58, 138, 0.85)),
+                  url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80')
+                  center/cover no-repeat;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+      margin-bottom: 2rem;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      color: #1e293b;
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      overflow: hidden;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
+    }
+
+    .card-thumb {
+      height: 155px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .cat-pill {
+      border-radius: 50px;
+      padding: 0.55rem 1.35rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .auth-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: #1e293b;
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      max-width: 440px;
+    }
+
+    .search-bar {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top">
+  <div class="container py-1">
+    <a class="navbar-brand fw-bold fs-4" href="{{ url_for('index') }}">
+      <span class="text-info">Travel</span>Go
+    </a>
+    <div class="d-flex gap-2 align-items-center">
+      {% if session.get('user_email') %}
+        <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="{{ url_for('bookings') }}">My Bookings</a>
+        <a class="btn btn-info text-dark fw-semibold btn-sm rounded-pill px-3" href="{{ url_for('logout') }}">
+          Logout ({{ session.get('user_name') }})
+        </a>
+      {% else %}
+        <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="{{ url_for('login') }}">Login</a>
+        <a class="btn btn-info text-dark fw-semibold btn-sm rounded-pill px-3" href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4 pb-5">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show rounded-3 shadow-sm">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

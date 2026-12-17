@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card auth-card mx-auto p-4 my-5">
+  <h3 class="fw-bold mb-1">Welcome Back</h3>
+  <p class="text-muted small mb-4">Log in to manage your TravelGo bookings.</p>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label fw-medium">Email</label>
+      <input type="email" name="email" class="form-control rounded-pill px-3" required>
+    </div>
+    <div class="mb-4">
+      <label class="form-label fw-medium">Password</label>
+      <input type="password" name="password" class="form-control rounded-pill px-3" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold">Login</button>
+  </form>
+</div>
+{% endblock %}
